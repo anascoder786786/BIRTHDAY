@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    /* Glowing background circles */
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.6;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .glow1 {
+      background: #60a5fa;
+      top: 10%;
+      left: 15%;
+    }
+
+    .glow2 {
+      background: #a78bfa;
+      bottom: 10%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+    }
+
+    /* Glass card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 500px;
+      padding: 40px;
+      text-align: center;
+
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* Petals */
+    .petal {
+      position: absolute;
+      top: -10px;
+      font-size: 18px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background glow -->
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <!-- Card -->
+  <div class="card">
+    <h1>🎉 Happy Birthday <span id="name"></span></h1>
+    <p>
+      Janam din mubarak ho! 🎂<br/>
+      Allah aapki zindagi ko khushiyon se bhar de, har din aapke liye nayi muskurahat laaye.
+      Stay blessed, stay happy ہمیشہ خوش رہیں ✨
+    </p>
+    <div class="signature">Made with ❤️ just for you</div>
+  </div>
+
+  <script>
+    // Set name dynamically
+    const name = "Ahmad";
+    document.getElementById("name").textContent = name;
+
+    // Create falling petals
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.textContent = "🌸";
+
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.fontSize = (12 + Math.random() * 20) + "px";
+      petal.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+      document.body.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 9000);
+    }
+
+    setInterval(createPetal, 200);
+  </script>
+
+</body>
+</html>
